@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IELTS on Computer – Reading</title>
+<style>
+:root{--bg:#fff;--fg:#1b1f24;--pane:#f1f2f4;--line:#c9cfd6;--btn:#1d3b73;--hl:#fff176;--hlf:#1b1f24;--ok:#1a7f37;--bad:#c62828;--warn:#d32f2f;--blue:#2a6ad4;color-scheme:light;--btnf:#fff;--mid:#8a8f98;--mut:#6b7280;--line2:#b3b3b3;--red:#c0504d;--sbt:#9a9a9a;--ab:#5f5f5f;--af:#fff;--abn:#000;--afn:#fff;--abd:#e1e1e1;--afd:#fff;--fs:16px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[data-theme=dark]{--bg:#000;--fg:#fff;--pane:#161616;--line:#555;--btn:#4d86e0;--hl:#6b5d00;--hlf:#fff;--ok:#5ad17b;--bad:#ff7b72;--warn:#ff8a65;--blue:#6aa0ff;color-scheme:dark;--btnf:#000;--mid:#777;--mut:#aaa;--line2:#666;--red:#ff7b72;--sbt:#666;--ab:#555;--af:#fff;--abn:#fff;--afn:#000;--abd:#2a2a2a;--afd:#666}
+[data-theme=yellow]{--bg:#000;--fg:#ff0;--pane:#0b0b00;--line:#aa0;--btn:#aa0;--hl:#0a4d8c;--hlf:#ff0;--ok:#7dff9a;--bad:#ff8a80;--warn:#ff8a80;--blue:#ff0;color-scheme:dark;--btnf:#000;--mid:#aa0;--mut:#cc0;--line2:#770;--red:#ff8a80;--sbt:#770;--ab:#555;--af:#ff0;--abn:#ff0;--afn:#000;--abd:#222;--afd:#660}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 "Helvetica Neue",Arial,sans-serif}
+#app{height:100%;display:flex;flex-direction:column}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #f5a623;outline-offset:1px}
+select,input[type=number]{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:3px;padding:5px}
+.pri{background:var(--btn);color:var(--btnf);border:0;padding:9px 20px;border-radius:3px}.sec{background:transparent;border:1px solid var(--line);padding:8px 14px;border-radius:3px}
+header{display:flex;align-items:center;gap:10px;padding:8px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+header .logo{font:800 28px/1 Arial,sans-serif;letter-spacing:-1px;color:#c8102e}header .sp,.sys .sp{flex:1}
+.sub{font-size:12px;opacity:.8;align-self:flex-end;margin-bottom:5px;margin-left:4px}.sub.warn{color:var(--warn);font-weight:700;opacity:1}.rl{font-size:.9em;margin-right:10px}
+.ics{display:flex;gap:20px;align-items:center}.ic{background:none;border:0;padding:2px;color:var(--fg);display:grid}
+#pop{position:fixed;right:12px;top:50px;z-index:9;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;box-shadow:0 4px 14px #0003;display:grid;gap:10px;min-width:200px}#pop[hidden],#menu[hidden],#toast[hidden]{display:none}#pop label{display:grid;gap:3px;font-size:.9em}
+.lp{flex:1;overflow:auto;padding:22px 14px}.lc{width:min(715px,100%);margin:0 auto 14px;border:1px solid var(--line);border-radius:6px;padding:22px 24px;background:var(--bg)}
+.lt{display:flex;justify-content:space-between;align-items:center}.lc h2{margin:0 0 14px;font-size:22px}.stt{font-weight:700;font-size:.9em;margin-bottom:14px}.g{color:var(--ok)}.r{color:var(--red)}
+.ti{border:1px solid var(--line);border-radius:3px;margin:14px 0}.tih{width:100%;text-align:left;background:none;border:0;padding:14px;font-size:.92em}.tih b{font-weight:400}.tib{padding:0 14px 14px;font-size:.92em}.tib label{display:flex;gap:8px;align-items:center}.tib input{width:70px}
+.bk{background:var(--fg);color:var(--bg);border:0;padding:13px 20px;font-size:15px;width:min(290px,100%);text-align:left}
+.rot{display:none;background:var(--pane);color:var(--fg);border-bottom:1px solid var(--line);padding:6px 12px;font-size:13px;text-align:center}@media(orientation:portrait) and (max-width:700px){.rot{display:block}}
+.bar{background:var(--pane);border:1px solid var(--line);padding:7px 14px;margin:8px 18px;border-radius:2px;font-size:.92em}
+.split{flex:1;display:flex;min-height:0}.pane{overflow:auto;padding:14px 22px;font-size:var(--fs);line-height:1.65}#left{width:52%;flex:none}
+.rw{position:relative;flex:1;display:flex;min-width:0}#right{flex:1;min-width:0;padding-bottom:90px}
+.pane::-webkit-scrollbar{width:12px}.pane::-webkit-scrollbar-thumb{background:var(--sbt);border-radius:6px;border:2px solid var(--bg)}
+.gut{width:18px;cursor:col-resize;flex:none;position:relative;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.gut::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:26px;height:26px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--fg);font-size:14px}
+.pane h2{margin:.2em 0 .8em;font-size:1.3em}p.para{margin:0 0 1em;max-width:75ch}.pl{margin-right:.8em}
+.hl{background:var(--hl);color:var(--hlf)}.ul{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.sec-h{margin:8px 0 4px;font-size:1.05em}.instr{margin:0 0 .8em}.hl2{margin:0 0 1em}.hl2>b{display:block;margin-bottom:8px}
+.slot{margin:0 0 9px;min-height:2em}.chip{display:block;width:fit-content;max-width:100%;border:1px solid var(--fg);border-radius:5px;padding:3px 10px;font-weight:700;font-size:.95em;background:var(--bg);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.chip.pk{outline:2px solid var(--blue)}.chip.lift{opacity:.35}.chip.ghost{position:fixed;z-index:30;pointer-events:none;box-shadow:0 4px 10px #0005}
+.q{border-left:4px solid transparent;padding:10px 0 10px 12px;margin:0 0 10px;max-width:75ch}.q.ok{border-left-color:var(--ok)}.q.bad{border-left-color:var(--bad)}
+.q.gq{border:0;padding:0;margin:14px 0 6px;max-width:75ch}.gr{display:flex;align-items:center;gap:12px}
+.gap{flex:1;min-height:34px;border:2px dashed var(--mid);border-radius:5px;display:flex;align-items:center;justify-content:center;gap:10px;padding:3px 8px}.gn{font-weight:700}
+.q.cur .gap{border-color:var(--blue)}.gap.over{border-style:solid;background:var(--pane)}.gq.ok .gap{border-color:var(--ok)}.gq.bad .gap{border-color:var(--bad)}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.qn{display:inline-block;min-width:1.9em;text-align:center;border:2px solid transparent;border-radius:2px;padding:0 4px;font-weight:700}.q.cur .qn{border-color:var(--blue)}
+.bm{background:none;border:0;padding:2px;color:var(--mut);display:grid}.bm.on{color:#f59e0b}.bm.on svg{fill:#f59e0b}.bm:disabled{opacity:.5;cursor:default}
+.opt{display:flex;gap:8px;padding:5px 4px;cursor:pointer}.opt b{min-width:1.2em}
+.fb{margin-top:8px;padding:8px 10px;background:var(--pane);font-size:.9em}.good{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+.arrs{position:absolute;right:28px;bottom:14px;display:flex;gap:4px}.arr{width:50px;height:50px;border:0;border-radius:4px;display:grid;place-items:center;background:var(--ab);color:var(--af)}.arr.nx{background:var(--abn);color:var(--afn)}.arr:disabled{background:var(--abd);color:var(--afd);cursor:default}
+.pn{display:flex;align-items:stretch;border-top:1px solid var(--line);font-size:13px;min-height:36px}.pp{display:flex;flex-direction:column;width:120px}.pp.done .ln{background:var(--ok)}.pp.done span{padding:6px 0 0 24px}.pp.act{flex:1;flex-direction:row}.pp.act .lab{padding:6px 12px 0 0;font-weight:700;margin-left:auto}
+#nav{display:flex;gap:6px;margin-right:auto;padding-left:8px}.ni{display:flex;flex-direction:column;min-width:26px}.ln{display:block;height:3px;background:var(--line)}.ln.g{background:var(--ok)}.ln.b{background:var(--bad)}
+.nb{position:relative;margin-top:4px;height:24px;font-size:13px;padding:0 4px;border:2px solid transparent;background:transparent;border-radius:2px}.nb.c{border-color:var(--blue)}.nb.f::after{content:"\2691";position:absolute;top:-10px;right:-3px;color:#f59e0b;font-size:12px}
+.sys{display:flex;align-items:center;gap:10px;padding:6px 14px;border-top:2px solid var(--line2);background:var(--pane)}.clk{font:700 18px/1 "Courier New",monospace;margin-right:4px}
+.sb{width:42px;height:32px;background:var(--bg);border:1px solid var(--line);color:var(--fg);display:grid;place-items:center}.sb.ex{width:auto;padding:0 18px}
+#menu{position:fixed;z-index:9;display:flex;background:var(--bg);border:1px solid var(--line);border-radius:4px;box-shadow:0 2px 8px #0003;padding:2px}
+#menu button{position:relative;background:none;border:0;display:grid;justify-items:center;gap:2px;padding:6px 11px;font-size:11px;color:var(--mut)}#menu button:hover{background:var(--pane)}#menu svg{width:18px;height:18px}
+#menu button:hover::after{content:attr(data-t);position:absolute;top:100%;left:40%;margin-top:4px;white-space:nowrap;background:var(--bg);border:1px solid var(--line);padding:2px 8px;font-size:12px;color:var(--fg);box-shadow:0 1px 4px #0003}
+#toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);color:#fff;padding:10px 18px;border-radius:4px;z-index:40;font-weight:700}
+dialog{background:var(--bg);color:var(--fg);border:1px solid var(--line);max-width:520px;border-radius:4px}.row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.res{flex:1;overflow:auto;display:grid;place-items:start center;padding:24px 14px;background:var(--pane)}.wrap{width:min(860px,100%);display:grid;gap:16px}
+.box{background:var(--bg);border:1px solid var(--line);padding:22px}.score{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.big{font-size:44px;font-weight:800}.mut{opacity:.75;font-size:.9em}
+table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+</style></head>
+<body><div id="app"></div>
+<div id="pop" hidden><label>Text size<select id="sz"><option value="0">Standard</option><option value="1">Large</option><option value="2">Extra Large</option></select></label><label>Colours<select id="th"><option value="light">Black on white</option><option value="dark">White on black</option><option value="yellow">Yellow on black</option></select></label><button class="sec" id="ca">Clear all highlights</button><button class="sec" id="hp">Instructions</button></div>
+<dialog id="help"><h3>Instructions</h3><p>Read the passage on the left and answer the questions on the right. Drag a heading from the list into the gap above the paragraph it matches (or tap a heading, then tap a gap). Select text anywhere to <b>Highlight</b> or <b>Underline</b> it. Use the bookmark icon to flag a question. Select a number on the bottom bar to go to that question. The test is submitted automatically when time runs out.</p><div class="row"><button class="pri" onclick="this.closest('dialog').close()">Close</button></div></dialog>
+<dialog id="fd"><h3>Finish test?</h3><p id="fm"></p><div class="row"><button class="sec" id="fc">Keep working</button><button class="pri" id="fy">Submit</button></div></dialog>
+<div id="menu" hidden>
+<button data-a="h" data-t="Highlight (h)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-8 8H6v-6zM4 21h7"/></svg><span>Highlight</span></button>
+<button data-a="u" data-t="Underline (u)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v7a5 5 0 0 0 10 0V4M5 20h14"/></svg><span>Underline</span></button>
+<button data-a="c" data-t="Clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Clear</span></button></div>
+<div id="toast" hidden></div>
+<!-- TEST DATA: edit or swap this JSON to load a different passage and question set -->
+<script id="data" type="application/json">
+{
+ "title": "The Long Climb: What a Final Year Reveals About the Two Before It",
+ "passage": [
+  {
+   "l": "A",
+   "text": "Public discourse about Vietnamese secondary education tends to fixate on its most conspicuous feature, the high-stakes national examination, and to treat the preceding years as a mere antechamber. This is a distortion. Over three years, students are expected to absorb a punishing curriculum while simultaneously cultivating the extracurricular profile that universities increasingly regard as indispensable. The cumulative effect is a form of attrition that no single test score can register. Nhã Uyên, now in her final year at Phan Châu Trinh High School, offers an instructive illustration of how that attrition accrues and, more surprisingly, of how a student may come to terms with it."
+  },
+  {
+   "l": "B",
+   "text": "Uyên’s apprenticeship began in room B403, on the uppermost floor of Block B, where the daily ascent served as an unwelcome prelude to every lesson. Her first year was defined less by any single hardship than by an indiscriminate appetite for involvement. She joined the school’s journalism club as an ordinary member, rehearsed for a flashmob, performed in Shine and, before long, added the Model United Nations society, DYMUN, to the list. “I said yes to everything,” she admits, “on the assumption that exhaustion was simply the price of belonging.” It was an assumption she would later have cause to revise, though not before it had taken its toll."
+  },
+  {
+   "l": "C",
+   "text": "The second year brought a lower floor, in room B301, and a markedly different set of expectations. Her progression within the journalism club was swift: she rose to vice president and took charge of its media-design team, a role that entailed supervising younger members, arbitrating over creative disputes and absorbing the blame whenever deadlines slipped. DYMUN still claimed her weekends, the year’s camp demanded weeks of logistical groundwork, and she squeezed her preparation for the IELTS examination, scheduled for December, into whatever hours remained. Authority, she discovered, is rarely accompanied by additional time. “Being trusted with more,” she says, “mostly meant being unable to hand any of it to someone else.”"
+  },
+  {
+   "l": "D",
+   "text": "It is tempting to assume that Grade 12 brought respite. It did not; it merely changed the character of the pressure, from the frenetic to the anticipatory. With mock examinations looming in the second week of December and the farewell ceremony fixed for the tenth of January, the calendar left little room for complacency. Uyên now occupies room A305 in Block A, on the right-hand side of the campus. Unlike Block B, whose classrooms are arranged in two parallel rows, Block A is shaped like the letter C, its three wings curving around an open yard. She finds the design suggestive: a building that encloses its occupants on three sides, yet leaves the fourth open, seems to her an apt metaphor for a final year, protective but pointed unmistakably towards the exit."
+  },
+  {
+   "l": "E",
+   "text": "Block B, meanwhile, lies on the opposite side of the grounds, and she has begun to think of it with the indulgence people reserve for places they will never inhabit again. That indulgence was tested one recent afternoon, when she crossed to its courtyard for no particular reason and found herself looking up at the windows of B403 and B301. She had anticipated relief; what she felt instead resembled bereavement. When friends suggested holding the ceremony on that very spot, she declined. It would not take place there, she said, nor in any classroom, but at the centre of the open space enclosed by the building in which she has spent this last year. Sentimentality, she insists, should not be allowed to choose the venue."
+  },
+  {
+   "l": "F",
+   "text": "The programme itself will be brief. Guests are expected from a quarter to ten, and the formalities should conclude by half past ten, a duration Uyên regards as proportionate rather than inadequate. Anyone planning to linger should note that group photographs for the other classes are scheduled for a quarter to eleven, and that other activities elsewhere on the campus will already be under way. She is under no illusion that a single morning can offset three years of fatigue. What the occasion can do, she argues, is give the exhaustion a witness. “I just want the people who got me through it standing in one place,” she says, “so that I can thank them before we scatter.”"
+  }
+ ],
+ "sections": [
+  {
+   "type": "heading",
+   "title": "Questions 1–3",
+   "instr": "Reading Passage 3 has six paragraphs, A–F. Choose the correct heading for paragraphs B, C and D from the list of headings below and move it into the gap.",
+   "example": "Example – Paragraph A: A system whose demands extend beyond the examination hall",
+   "headings": [
+    {
+     "n": "i",
+     "t": "Indiscriminate enthusiasm and the cost of saying yes"
+    },
+    {
+     "n": "ii",
+     "t": "Authority gained, and the price attached to it"
+    },
+    {
+     "n": "iii",
+     "t": "A building that mirrors the nature of a final year"
+    },
+    {
+     "n": "iv",
+     "t": "A return visit that feels like loss"
+    },
+    {
+     "n": "v",
+     "t": "The waning of student interest in extracurricular life"
+    },
+    {
+     "n": "vi",
+     "t": "A final year dominated by examination preparation"
+    }
+   ],
+   "items": [
+    {
+     "id": 1,
+     "para": "B",
+     "answer": "i",
+     "explain": "Paragraph B: “I said yes to everything” – club, flashmob, Shine and DYMUN piled onto the workload."
+    },
+    {
+     "id": 2,
+     "para": "C",
+     "answer": "ii",
+     "explain": "Paragraph C: vice president and head of media-design, but “being trusted with more” left no time to delegate."
+    },
+    {
+     "id": 3,
+     "para": "D",
+     "answer": "iii",
+     "explain": "Paragraph D: Block A is C-shaped, Block B is two parallel rows, and the building is “a metaphor for a final year”. Trap: vi (exams are only a detail)."
+    }
+   ],
+   "order": [
+    3,
+    5,
+    0,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "type": "mc",
+   "title": "Questions 4–6",
+   "instr": "Choose the correct letter, A, B, C or D.",
+   "items": [
+    {
+     "id": 4,
+     "prompt": "On which date is the guest invited to attend?",
+     "options": [
+      {
+       "k": "A",
+       "t": "1 October"
+      },
+      {
+       "k": "B",
+       "t": "10 December"
+      },
+      {
+       "k": "C",
+       "t": "10 January"
+      },
+      {
+       "k": "D",
+       "t": "1 January"
+      }
+     ],
+     "answer": "C",
+     "explain": "Paragraph D: “the tenth of January”. Decoys: December (IELTS in C, mock exams in D), and 10/1 misread as 1 October."
+    },
+    {
+     "id": 5,
+     "prompt": "At approximately what time is the guest invited to attend?",
+     "options": [
+      {
+       "k": "A",
+       "t": "7:30 – 8:15"
+      },
+      {
+       "k": "B",
+       "t": "9:15 – 10:00"
+      },
+      {
+       "k": "C",
+       "t": "10:45 – 11:30"
+      },
+      {
+       "k": "D",
+       "t": "9:45 – 10:30"
+      }
+     ],
+     "answer": "D",
+     "explain": "Paragraph F: “from a quarter to ten” until “half past ten”. Decoy: the 10:45 photographs for the other classes."
+    },
+    {
+     "id": 6,
+     "prompt": "Where is the guest invited to attend?",
+     "options": [
+      {
+       "k": "A",
+       "t": "In the courtyard of Block B"
+      },
+      {
+       "k": "B",
+       "t": "In room A305"
+      },
+      {
+       "k": "C",
+       "t": "In the middle of the courtyard of Block A"
+      },
+      {
+       "k": "D",
+       "t": "In room B301"
+      }
+     ],
+     "answer": "C",
+     "explain": "Paragraph E: “the centre of the open space enclosed by the building in which she has spent this last year”. Combine with Paragraph D (A305, Block A, C-shaped). Decoy: she only stood in the Block B courtyard."
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script>
+const $=s=>document.querySelector(s),T=JSON.parse($('#data').textContent),KEY='ielts-p3-cbt-v3';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const qs=T.sections.flatMap(s=>s.items.map(i=>({...i,type:s.type,sec:s})));
+const D={minutes:20,screen:'start',endAt:0,ans:{},flags:{},marks:{},size:0,theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',lw:52,cur:1,showKey:true,info:false};
+let S={...D};try{S={...D,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const isOk=q=>S.ans[q.id]===q.answer;
+let REV=false,warned=false,sel_=null,TXT={},drag=null,pick=null,muted=false;
+const toast=(m,c)=>{const t=$('#toast');t.textContent=m;t.style.background=c||'#c62828';t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3500)};
+const mk=(k,t)=>{TXT[k]=t;return `<span class="mk" data-k="${k}">${esc(t)}</span>`};
+const SV=(d,x='',w=22)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}${x}</svg>`;
+const WIFI=SV('<path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/>','<circle cx="12" cy="19.5" r="1" fill="currentColor"/>');
+const SPK=SV('<path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),MUT=SV('<path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/>');
+const CHK='<svg viewBox="0 0 24 24" class="g" width="52" height="52" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l6 6L21 6"/></svg>';
+const clk=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false});
+const hdr=(sub,ex)=>`<header><span class="logo">IELTS</span>${sub}<span class="sp"></span>${ex||''}<span class="ics"><span class="ic" title="Connected">${WIFI}</span><button class="ic" id="bl" aria-label="Notifications">${SV('<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>')}</button><button class="ic" id="mb" aria-label="Menu">${SV('<path d="M3 6h18M3 12h18M3 18h18"/>')}</button><button class="ic" id="ed" aria-label="Notes">${SV('<path d="M11 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6M17.5 3.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/>')}</button></span></header>`;
+const sys=()=>`<div class="sys"><span class="sp"></span><span class="clk" id="clock">${clk()}</span><svg viewBox="0 0 28 16" width="28" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="2" width="22" height="12" rx="2"/><path d="M25 6v4M13 3.5l-4 5h5l-3 4"/></svg><button class="sb" aria-label="Wi-Fi">${WIFI}</button><button class="sb" id="vol" aria-label="Volume">${muted?MUT:SPK}</button><button class="sb ex" id="ex">Exit</button></div>`;
+function wire(){$('#bl').onclick=()=>toast('No new notifications','#555');$('#ed').onclick=()=>toast('No notes yet','#555');$('#mb').onclick=()=>{$('#pop').hidden=!$('#pop').hidden};
+ $('#vol').onclick=e=>{muted=!muted;e.currentTarget.innerHTML=muted?MUT:SPK};
+ $('#ex').onclick=()=>{if(S.screen=='test')askFinish();else if(S.screen=='review'){S.screen='result';save();render()}else toast('Exit is available during the test','#555')}}
+function askFinish(){const n=qs.filter(q=>!S.ans[q.id]).length;$('#fm').textContent=n?`You have ${n} unanswered question(s). Submit now?`:'Submit your answers?';$('#fd').showModal()}
+function theme(){document.documentElement.dataset.theme=S.theme;document.documentElement.style.setProperty('--fs',[16,19,22][S.size]+'px');$('#sz').value=S.size;$('#th').value=S.theme}
+function render(){theme();({start:startView,test:()=>testView(false),review:()=>testView(true),result:resultView}[S.screen])()}
+
+function startView(){
+ const C=[['Listening',1,'30 minutes'],['Reading',0,'',1],['Writing',0,'1 hour']];
+ $('#app').innerHTML=hdr('')+`<div class="lp">${C.map(c=>`<section class="lc"><div class="lt"><div><h2>IELTS on Computer ${c[0]}</h2><div class="stt ${c[1]?'g':'r'}">${c[1]?'Completed':'Not completed'}</div><div>Timing: <span ${c[3]?'id="tmg"':''}>${c[3]?S.minutes+' minutes':c[2]}</span></div></div>${c[1]?CHK:''}</div>${c[3]?`<div class="ti"><button class="tih" id="tih"><span id="car">${S.info?'▴':'▾'}</span>&nbsp; Test information. <b class="g">Confirmed</b></button><div class="tib" id="tib" ${S.info?'':'hidden'}><p>Academic Reading, Passage 3. 6 questions.</p><label>Time allowed (1–60 minutes) <input id="mn" type="number" min="1" max="60" value="${S.minutes}"></label></div></div><button class="bk" id="go">➜&nbsp; Start IELTS on Computer Reading</button>`:''}</section>`).join('')}</div>`+sys();
+ wire();
+ $('#tih').onclick=()=>{S.info=!S.info;$('#tib').hidden=!S.info;$('#car').textContent=S.info?'▴':'▾';save()};
+ const mn=$('#mn');mn.onkeydown=e=>{if(['-','+','e','E','.',','].includes(e.key))e.preventDefault()};
+ mn.oninput=e=>{let v=parseInt(e.target.value,10);if(v>60){v=60;e.target.value=60}if(v>=1){S.minutes=v;$('#tmg').textContent=v+(v==1?' minute':' minutes');save()}};
+ mn.onblur=e=>{e.target.value=S.minutes};
+ $('#go').onclick=()=>{S.endAt=Date.now()+S.minutes*60000;S.screen='test';S.cur=1;warned=false;save();render()}}
+
+const hText=(q,n)=>q.sec.headings.find(h=>h.n==n).t;
+const bm=q=>`<button class="bm ${S.flags[q.id]?'on':''}" ${REV?'disabled':''} aria-label="Flag for review" title="Flag for review">${SV('<path d="M6 3h12v18l-6-4-6 4z"/>','',20)}</button>`;
+const fbHTML=q=>`<div class="fb">${isOk(q)?'<span class="good">Correct</span>':'<span class="no">Incorrect</span>'} · Answer: <b>${q.type=='heading'?esc(hText(q,q.answer)):q.answer}</b><br>${esc(q.explain)}</div>`;
+const qcls=q=>`${S.cur==q.id?'cur':''} ${REV?(isOk(q)?'ok':'bad'):''}`;
+const gapInner=q=>{const v=S.ans[q.id];return `<b class="gn">${q.id}</b>${v?`<span class="chip in" data-h="${v}">${esc(hText(q,v))}</span>`:''}`};
+const gapHTML=q=>`<div class="q gq ${qcls(q)}" id="q${q.id}" data-q="${q.id}"><div class="gr"><div class="gap">${gapInner(q)}</div>${bm(q)}</div>${REV&&S.showKey?fbHTML(q):''}</div>`;
+function qHTML(q){const v=S.ans[q.id]||'',dis=REV?'disabled':'';
+ return `<div class="q ${qcls(q)}" id="q${q.id}" data-q="${q.id}"><div class="qh"><span class="qn">${q.id}</span>${bm(q)}</div><p style="margin:0 0 4px">${mk('q'+q.id,q.prompt)}</p>${q.options.map(o=>`<label class="opt"><input type="radio" name="q${q.id}" value="${o.k}" ${v==o.k?'checked':''} ${dis}><b>${o.k}</b><span>${mk('o'+q.id+o.k,o.t)}</span></label>`).join('')}${REV&&S.showKey?fbHTML(q):''}</div>`}
+function refreshDnD(){qs.filter(q=>q.type=='heading').forEach(q=>{const g=document.querySelector('#q'+q.id+' .gap');if(g)g.innerHTML=gapInner(q)});
+ const used=new Set(qs.filter(q=>q.type=='heading').map(q=>S.ans[q.id]));
+ document.querySelectorAll('.chip').forEach(c=>{if(c.closest('.slot'))c.style.visibility=used.has(c.dataset.h)?'hidden':'visible';c.classList.toggle('pk',pick==c.dataset.h)})}
+function place(n,qid){pick=null;qs.forEach(q=>{if(q.type=='heading'&&S.ans[q.id]==n)delete S.ans[q.id]});if(qid){S.ans[qid]=n;S.cur=qid}save();refreshDnD();nav();document.querySelectorAll('.q').forEach(e=>e.classList.toggle('cur',+e.dataset.q==S.cur))}
+
+function testView(rev){
+ REV=rev;TXT={};pick=null;
+ const sub=rev?'<span class="sub">Review</span>':'<span id="tm" class="sub"></span>';
+ const ex=rev?`<label class="rl"><input type="checkbox" id="sk" ${S.showKey?'checked':''}> Show answers</label><button class="sec" id="bk">Back to results</button>`:'';
+ let right='';T.sections.forEach((s,si)=>{right+=`<h3 class="sec-h">${s.title}</h3><p class="instr">${mk('i'+si,s.instr)}</p>`;
+  if(s.type=='heading')right+=`<div class="hl2"><b>List of Headings</b>${(s.order||s.headings.map((_,i)=>i)).map(i=>s.headings[i]).map(h=>`<div class="slot"><span class="chip" data-h="${h.n}">${esc(h.t)}</span></div>`).join('')}<div class="mut">${esc(s.example)}</div></div>`;
+  else right+=qs.filter(q=>q.sec==s).map(qHTML).join('')});
+ const arr=(d,id)=>`<button class="arr ${id=='nx'?'nx':''}" id="${id}" aria-label="${id=='nx'?'Next':'Previous'} question">${SV(d,'',28).replace('stroke-width="2.2"','stroke-width="3.6"')}</button>`;
+ $('#app').innerHTML=`<div class="rot">Rotate your device to landscape for the best view.</div>${hdr(sub,ex)}<div class="bar"><b>Part 3</b><br>Read the text and answer questions 1–6.</div><div class="split"><div class="pane" id="left" style="width:${S.lw}%"><h2>${esc(T.title)}</h2>${T.passage.map((p,i)=>{const hq=qs.find(q=>q.type=='heading'&&q.para==p.l);return (hq?gapHTML(hq):'')+`<p class="para"><b class="pl">${p.l}</b>${mk('p'+i,p.text)}</p>`}).join('')}</div><div class="gut" id="gut"></div><div class="rw"><div class="pane" id="right">${right}</div><div class="arrs">${arr('<path d="M20 12H4M11 5l-7 7 7 7"/>','pv')}${arr('<path d="M4 12h16M13 5l7 7-7 7"/>','nx')}</div></div></div>
+ <div class="pn"><div class="pp done"><i class="ln"></i><span><b class="g">✓</b> Part 1</span></div><div class="pp done"><i class="ln"></i><span><b class="g">✓</b> Part 2</span></div><div class="pp act"><span class="lab">Part 3</span><div id="nav"></div></div></div>${sys()}`;
+ wire();paintAll();nav();refreshDnD();
+ $('#pv').onclick=()=>goQ(S.cur-1);$('#nx').onclick=()=>goQ(S.cur+1);
+ const g=$('#gut');g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);g.onpointermove=ev=>{const r=$('.split').getBoundingClientRect();S.lw=Math.min(75,Math.max(25,(ev.clientX-r.left)/r.width*100));$('#left').style.width=S.lw+'%'};g.onpointerup=()=>{g.onpointermove=null;save()}};
+ if(rev){$('#sk').onchange=e=>{S.showKey=e.target.checked;save();testView(true)};$('#bk').onclick=()=>{S.screen='result';save();render()};return}
+ const r=$('#right');
+ r.addEventListener('click',e=>{if(!getSelection().isCollapsed&&e.target.closest('.opt'))e.preventDefault()},true);
+ r.addEventListener('change',e=>{const q=e.target.closest('.q');if(!q||e.target.type!='radio')return;S.ans[+q.dataset.q]=e.target.value;save();nav()});
+ tick()}
+
+function setCur(id){S.cur=id;document.querySelectorAll('.q').forEach(e=>e.classList.toggle('cur',+e.dataset.q==id));nav();save()}
+function goQ(id){id=Math.min(qs.length,Math.max(1,id));setCur(id);document.getElementById('q'+id).scrollIntoView({behavior:'smooth',block:'start'})}
+function nav(){$('#nav').innerHTML=qs.map(q=>`<div class="ni"><i class="ln ${REV?(isOk(q)?'g':'b'):(S.ans[q.id]?'g':'')}"></i><button class="nb ${S.flags[q.id]?'f':''} ${S.cur==q.id?'c':''}" data-n="${q.id}" aria-label="Question ${q.id}">${q.id}</button></div>`).join('');
+ document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>goQ(+b.dataset.n));
+ const p=$('#pv'),n=$('#nx');if(p){p.disabled=S.cur<=1;n.disabled=S.cur>=qs.length}}
+
+/* drag and drop headings (mouse and touch), tap-to-place as fallback */
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.chip');if(!c||S.screen!='test')return;e.preventDefault();drag={n:c.dataset.h,x:e.clientX,y:e.clientY,src:c,moved:false}});
+document.addEventListener('pointermove',e=>{if(!drag)return;
+ if(!drag.moved){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.moved=true;const g=drag.src.cloneNode(true);g.className='chip ghost';g.style.visibility='visible';document.body.appendChild(g);drag.g=g;drag.src.classList.add('lift')}
+ drag.g.style.left=e.clientX+10+'px';drag.g.style.top=e.clientY+6+'px';
+ document.querySelectorAll('.gap.over').forEach(x=>x.classList.remove('over'));const t=document.elementFromPoint(e.clientX,e.clientY),gp=t&&t.closest('.gap');if(gp)gp.classList.add('over')});
+document.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;
+ if(d.g)d.g.remove();d.src.classList.remove('lift');document.querySelectorAll('.gap.over').forEach(x=>x.classList.remove('over'));
+ if(!d.moved){pick=pick==d.n?null:d.n;refreshDnD();return}
+ const t=document.elementFromPoint(e.clientX,e.clientY),gp=t&&t.closest('.gap');
+ if(gp)place(d.n,+gp.closest('.q').dataset.q);else if(t&&t.closest('#right'))place(d.n,null);else refreshDnD()});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#pop')&&!e.target.closest('#mb'))$('#pop').hidden=true;
+ if(S.screen!='test')return;
+ const b=e.target.closest('.bm');
+ if(b){const id=+b.closest('.q').dataset.q;S.flags[id]=S.flags[id]?undefined:true;b.classList.toggle('on',!!S.flags[id]);save();nav();return}
+ if(e.target.closest('.chip'))return;
+ const gp=e.target.closest('.gap');if(gp&&pick){place(pick,+gp.closest('.q').dataset.q);return}
+ const q=e.target.closest('.q');if(q)setCur(+q.dataset.q)});
+
+/* highlight / underline on any .mk text block */
+const cut=(L,s,e)=>L.flatMap(m=>m.e<=s||m.s>=e?[m]:[...(m.s<s?[{...m,e:s}]:[]),...(m.e>e?[{...m,s:e}]:[])]);
+function paintEl(el){const k=el.dataset.k,t=TXT[k]||'',n=t.length,h=Array(n).fill(0),u=Array(n).fill(0);
+ (S.marks[k]||[]).forEach(m=>{for(let i=m.s;i<m.e;i++)m.t=='h'?h[i]=1:u[i]=1});
+ let o='',i=0;while(i<n){let j=i;while(j<n&&h[j]==h[i]&&u[j]==u[i])j++;const s=esc(t.slice(i,j));o+=h[i]||u[i]?`<span class="${h[i]?'hl ':''}${u[i]?'ul':''}">${s}</span>`:s;i=j}el.innerHTML=o}
+const paintAll=()=>document.querySelectorAll('.mk').forEach(paintEl);
+const hideMenu=()=>$('#menu').hidden=true;
+function act(a){if(sel_){let L=S.marks[sel_.k]||[];L=a=='c'?cut(L,sel_.s,sel_.e):[...L,{s:sel_.s,e:sel_.e,t:a}];S.marks[sel_.k]=L}save();paintAll();getSelection().removeAllRanges();hideMenu()}
+function onSel(){setTimeout(()=>{const s=getSelection();if(S.screen!='test'||!s.rangeCount||s.isCollapsed){hideMenu();return}
+ const r=s.getRangeAt(0),a=r.startContainer.parentElement&&r.startContainer.parentElement.closest('.mk'),b=r.endContainer.parentElement&&r.endContainer.parentElement.closest('.mk');
+ if(!a||a!=b){hideMenu();return}
+ const off=(n,o)=>{const x=document.createRange();x.selectNodeContents(a);x.setEnd(n,o);return x.toString().length};
+ sel_={k:a.dataset.k,s:off(r.startContainer,r.startOffset),e:off(r.endContainer,r.endOffset)};
+ const rs=[...r.getClientRects()],lr=rs[rs.length-1]||r.getBoundingClientRect(),m=$('#menu');m.hidden=false;
+ let top=lr.bottom+6;if(top+m.offsetHeight>innerHeight-4)top=Math.max(4,(rs[0]||lr).top-m.offsetHeight-6);
+ m.style.left=Math.max(6,Math.min(innerWidth-m.offsetWidth-6,lr.right-m.offsetWidth/2))+'px';m.style.top=top+'px'},15)}
+['mouseup','touchend'].forEach(ev=>document.addEventListener(ev,e=>{if(!e.target.closest('#menu'))onSel()}));
+document.querySelectorAll('#menu button').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>act(b.dataset.a)});
+document.addEventListener('keydown',e=>{if($('#menu').hidden||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key=='h')act('h');else if(e.key=='u')act('u')});
+
+function tick(){const l=Math.max(0,Math.ceil((S.endAt-Date.now())/1000)),el=$('#tm'),m=Math.ceil(l/60);
+ if(el){el.textContent=l>=60?`${m} minute${m>1?'s':''} remaining`:`${l} second${l==1?'':'s'} remaining`;el.classList.toggle('warn',l<=300)}
+ if(l<=300&&l>0&&!warned){warned=true;toast('5 minutes remaining')}
+ if(l<=0&&S.screen=='test'){$('#fd').close();toast('Time’s up. Your answers have been submitted.');submit()}}
+setInterval(()=>{if(S.screen=='test')tick();const c=$('#clock');if(c)c.textContent=clk()},1000);
+function submit(){S.screen='result';save();render()}
+
+function resultView(){
+ const n=qs.length,c=qs.filter(isOk).length,ans=q=>S.ans[q.id]?(q.type=='heading'?hText(q,S.ans[q.id]):S.ans[q.id]):'–',cor=q=>q.type=='heading'?hText(q,q.answer):q.answer;
+ $('#app').innerHTML=`${hdr('<span class="sub">Results</span>')}<div class="res"><div class="wrap"><div class="box"><div class="score"><div class="big">${c} / ${n}</div><div><b>${Math.round(c/n*100)}% correct</b><br><span class="mut">Check the table below, or go back into the test view to see each question.</span></div></div></div>
+ <div class="box" style="overflow:auto"><table><tr><th>Q</th><th>Your answer</th><th>Correct answer</th><th></th><th>Explanation</th></tr>${qs.map(q=>`<tr><td>${q.id}</td><td>${esc(ans(q))}</td><td><b>${esc(cor(q))}</b></td><td style="color:var(--${isOk(q)?'ok':'bad'})">${isOk(q)?'✓':'✗'}</td><td>${esc(q.explain)}</td></tr>`).join('')}</table></div>
+ <div class="row" style="margin:0"><button class="sec" id="rv">Review answers in test view</button><button class="pri" id="rt">Retake test</button></div></div></div>${sys()}`;
+ wire();
+ $('#rv').onclick=()=>{S.screen='review';save();render()};
+ $('#rt').onclick=()=>{S.ans={};S.flags={};S.marks={};S.cur=1;S.screen='start';warned=false;save();render()}}
+
+$('#sz').onchange=e=>{S.size=+e.target.value;save();theme()};$('#th').onchange=e=>{S.theme=e.target.value;save();theme()};
+$('#hp').onclick=()=>{$('#pop').hidden=true;$('#help').showModal()};
+$('#ca').onclick=()=>{S.marks={};save();paintAll();$('#pop').hidden=true};
+$('#fc').onclick=()=>$('#fd').close();$('#fy').onclick=()=>{$('#fd').close();submit()};
+/* opening the link always starts at the waiting screen with a clean test; only a browser reload resumes */
+(()=>{const n=(performance.getEntriesByType('navigation')[0]||{}).type;if(n!='reload'){S={...S,screen:'start',ans:{},flags:{},marks:{},cur:1,endAt:0};save()}})();
+render();
+</script></body></html>
